@@ -1,5 +1,9 @@
 # Roadmap
 
+> **Paused from 04/12/2026, until further notice.** MAXWELL is paused so that its author can
+> concentrate on a higher-priority project; EpiTrello, a smaller project, replaces it for the rest
+> of B-PRO-500. The plan below is frozen as it stood on that day, and its dates no longer hold.
+
 Delivery plan for MAXWELL. The subject in [`docs/subject/maxwell.html`](./subject/maxwell.html)
 describes *what* is built and is deliberately undated; this file says *when*, and is the only place
 dates belong.
