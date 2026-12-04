@@ -1,0 +1,28 @@
+# This repository's components. The key becomes "component: <key>".
+#
+# Only components go here. The release, acting and external labels are the same
+# everywhere and are managed centrally, and so is "component: Setup", which here
+# covers whatever is left at the root: templates, root files, this file.
+#
+# A component is the area of the code a change touches. It is coarse and closed:
+# one of these, or the change belongs somewhere else. It is not the same thing
+# as the area in a commit title, which is finer and open.
+#
+# EpiTrello's code is split by feature rather than by layer, so a feature that
+# touches the server and the web app is still one component and one pull
+# request. Each key is a single word because it is also the middle of a branch
+# name: <kind>/<component>/<slug>.
+components:
+  Nix: The flake under nix/, its devShells, packages and flake checks
+  CI: Workflows, the jj-vet policy and the rulesets
+  Deploy: The NixOS module and the host EpiTrello runs on
+  Accounts: Signing up, signing in and sessions, on the server and in the web app
+  Boards: Boards and their lists, on the server and in the web app
+  Cards: Cards and moving them between lists, on the server and in the web app
+  Members: Sharing a board and assigning its cards
+  Storage: The database schema, its migrations and data access
+  Api: The server's frame, the Elysia app with its plugins, configuration and errors
+  Interface: The web app's frame, routing, layout, styling and shared parts
+  Guide: EpiTrello's user guide
+  Planning: Roadmaps, decision records, glossaries and agent files
+  Maxwell: Everything under maxwell/, while the project is paused
