@@ -39,6 +39,16 @@ files in `web/dist/client`. In its start mode, the plugin generates the entries 
 **Elysia 2** routes the API's requests and validates their input. Its tests call the app itself
 through `app.handle`, with no network.
 
+**SQLite** keeps EpiTrello's data in one file, opened with Bun's `bun:sqlite` and reached through
+**Drizzle ORM**, whose drizzle-kit writes each schema change as a SQL migration
+([ADR 0003](adr/0003-sqlite-through-drizzle.md)). The server applies the migrations when it starts,
+before it listens, and turns on foreign keys, WAL and a busy timeout on every connection. It reads the
+file's path from `EPITRELLO_DATABASE`, which has no default: on the host it points into the service's
+state directory, `/var/lib/epitrello/`, and in development into `server/.data/`. Tests open a
+`:memory:` database each. Rows are identified by UUIDv7, from Bun's `randomUUIDv7()`. On the host, a
+systemd timer snapshots the database every night with SQLite's online backup and keeps seven days of
+snapshots, which is also how a bad migration is undone.
+
 **Biome** formats and lints the whole workspace, from one configuration.
 
 **Nix** provides the toolchain, from the flake in the repository's `nix/` folder
@@ -50,6 +60,6 @@ CI.
 
 ## Not decided yet
 
-Storage, accounts and sign-in, drag and drop, the API's contract, how the web app's files are
+Accounts and sign-in, drag and drop, the API's contract, how the web app's files are
 served in production, and how deployment works are open questions on the wayfinder map. This page
 records each answer once it is made.
