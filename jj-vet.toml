@@ -1,0 +1,69 @@
+[jj-vet]
+version = 1
+toolchain = "./nix#ci"
+
+[filesets]
+EPITRELLO = 'root-glob:"epitrello/**"'
+
+[bootstrap]
+command = ["bun", "install", "--cwd", "epitrello", "--frozen-lockfile"]
+fingerprint = [
+  "epitrello/bun.lock",
+  "epitrello/package.json",
+  "epitrello/web/package.json",
+  "epitrello/server/package.json",
+]
+
+# The title rule /merge applies (Holo-Org/.github, actions/merge/lib.sh), with
+# 78 columns rather than 85 to leave room for the " (#123)" it appends.
+[checks.message]
+command = '''
+let title = ($in | default "" | lines | get -o 0 | default "")
+let problems = [
+  (if ($title | str length) > 78 { $"it is ($title | str length) columns long, and the limit is 78" })
+  (if not ($title =~ '^[a-z0-9/-]+: [a-z]') { "it does not read `<area>: <subject>`, with a lowercase area and verb" })
+  (if ($title =~ '  ') { "it contains a double space" })
+  (if not ($title =~ '[[:alnum:]]$') { "it does not end in a letter or a digit" })
+] | compact
+if ($problems | is-not-empty) {
+  error make --unspanned { msg: $"($title): ($problems | str join '; ')" }
+}
+'''
+input = "description"
+stages = ["push", "commits"]
+doc = "The commit title reads `<area>: <subject>` within 78 columns."
+
+[checks.biome]
+command = "cd epitrello; biome ci ."
+paths = ["EPITRELLO"]
+pass-files = false
+stages = ["push", "ci"]
+
+[checks.typecheck]
+command = ["bun", "run", "--cwd", "epitrello", "--filter", "*", "typecheck"]
+paths = ["EPITRELLO"]
+pass-files = false
+stages = ["push", "ci"]
+
+[checks.test]
+command = ["bun", "run", "--cwd", "epitrello", "--filter", "*", "test"]
+paths = ["EPITRELLO"]
+pass-files = false
+stages = ["ci"]
+
+[checks.build]
+command = ["bun", "run", "--cwd", "epitrello", "--filter", "*", "build"]
+paths = ["EPITRELLO"]
+pass-files = false
+stages = ["ci"]
+
+# Offline: only links inside the repository are checked, so the check never
+# fails because a website is down. With no `paths`, a page that moves breaks the
+# links pointing at it, which is not a change to any of them.
+[checks.links]
+command = [
+  "lychee", "--offline", "--no-progress", "--include-fragments",
+  "--exclude-path", "node_modules", "--exclude-path", "\\.jj",
+  "./**/*.md",
+]
+stages = ["ci"]
