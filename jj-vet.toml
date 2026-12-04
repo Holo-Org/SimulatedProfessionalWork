@@ -14,24 +14,28 @@ fingerprint = [
   "epitrello/server/package.json",
 ]
 
-# The title rule /merge applies (Holo-Org/.github, actions/merge/lib.sh), with
-# 78 columns rather than 85 to leave room for the " (#123)" it appends.
+# The title rule /merge applies (Holo-Org/.github, actions/merge/lib.sh). A title
+# gets 78 columns rather than 85, to leave room for the " (#123)" /merge appends;
+# a title that already ends in it, as squash commits do, is measured whole.
 [checks.message]
 command = '''
-let title = ($in | default "" | lines | get -o 0 | default "")
+let full = ($in | default "" | lines | get -o 0 | default "")
+let squashed = ($full | parse --regex '^(?<title>.*) \(#[0-9]+\)$' | get -o 0.title)
+let title = ($squashed | default $full)
+let limit = if $squashed == null { 78 } else { 85 }
 let problems = [
-  (if ($title | str length) > 78 { $"it is ($title | str length) columns long, and the limit is 78" })
+  (if ($full | str length) > $limit { $"it is ($full | str length) columns long, and the limit is ($limit)" })
   (if not ($title =~ '^[a-z0-9/-]+: [a-z]') { "it does not read `<area>: <subject>`, with a lowercase area and verb" })
   (if ($title =~ '  ') { "it contains a double space" })
   (if not ($title =~ '[[:alnum:]]$') { "it does not end in a letter or a digit" })
 ] | compact
 if ($problems | is-not-empty) {
-  error make --unspanned { msg: $"($title): ($problems | str join '; ')" }
+  error make --unspanned { msg: $"($full): ($problems | str join '; ')" }
 }
 '''
 input = "description"
 stages = ["push", "commits"]
-doc = "The commit title reads `<area>: <subject>` within 78 columns."
+doc = "The commit title reads `<area>: <subject>` within 78 columns, or 85 ending in ` (#123)`."
 
 [checks.biome]
 command = "cd epitrello; biome ci ."
