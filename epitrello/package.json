@@ -3,7 +3,8 @@
 	"private": true,
 	"type": "module",
 	"workspaces": [
-		"web"
+		"web",
+		"server"
 	],
 	"devDependencies": {
 		"typescript": "^7.0.2"
