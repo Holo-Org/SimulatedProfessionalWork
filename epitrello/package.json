@@ -1,0 +1,9 @@
+{
+	"name": "epitrello",
+	"private": true,
+	"type": "module",
+	"workspaces": [],
+	"devDependencies": {
+		"typescript": "^7.0.2"
+	}
+}
