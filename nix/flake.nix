@@ -28,6 +28,7 @@
               pkgs.bun
               pkgs.nodejs-slim
               pkgs.biome
+              pkgs.lychee
             ];
           };
         in
