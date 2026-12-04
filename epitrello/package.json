@@ -2,7 +2,9 @@
 	"name": "epitrello",
 	"private": true,
 	"type": "module",
-	"workspaces": [],
+	"workspaces": [
+		"web"
+	],
 	"devDependencies": {
 		"typescript": "^7.0.2"
 	}
