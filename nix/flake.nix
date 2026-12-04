@@ -26,6 +26,7 @@
           ci = pkgs.mkShellNoCC {
             packages = [
               pkgs.bun
+              pkgs.nodejs-slim
               pkgs.biome
             ];
           };
