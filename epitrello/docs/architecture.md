@@ -11,8 +11,9 @@ epitrello/
 
 The browser loads the web app's static files, and the web app calls the API over HTTP. From D07, it
 is to call it through Eden, a client typed from the server's own routes, so that a change to a route
-that breaks the web app fails the type check. Whether Eden works with Elysia 2's release candidate
-is a prototype on the wayfinder map.
+that breaks the web app fails the type check. Eden, OpenAPI and JWT work with Elysia 2's release
+candidate through their own 2.0 candidates, under the `@elysia` npm scope rather than `@elysiajs`
+([research](research/elysia-2-plugins.md)).
 
 ## Technologies and their roles
 
