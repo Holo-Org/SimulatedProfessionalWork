@@ -47,7 +47,7 @@ project follows from it.
 | Sprint | Chapter | Work | What is demonstrated |
 |---|---|---|---|
 | 6 | Setup | The Bun workspace, the Solid 2 web app, the Elysia 2 server, the Nix toolchain, the checks in CI, this roadmap and the first decisions | A project that builds, tests and checks itself on every pull request, and a plan to the end |
-| 7 | Walking skeleton, deployed | Nix packages for the web app and the server, the checks as flake checks, a NixOS module and its deployment, the web app calling the server through Eden | A page served by the deployed host, showing what the server answered |
+| 7 | Walking skeleton, deployed | Nix packages for the web app and the server, the checks as flake checks, coverage gated through Codecov, a NixOS module and its deployment, the web app calling the server through Eden | A page served by the deployed host, showing what the server answered |
 | 8 | EpiTrello for one person | Accounts and sign-in; boards, lists and cards; moving a card between lists by dragging it; persistence | One user organises their work, signs out, and finds it again |
 | 9 | **MVP — shared boards** | Members: sharing a board with another user; assigning a card to members | Two users working on one board |
 | 10 | Buffer and delivery | Whatever slipped, the user guide, the extras in order | Everything, from a fresh clone |
