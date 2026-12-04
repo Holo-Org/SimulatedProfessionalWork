@@ -7,3 +7,4 @@ devenv.local.yaml
 .emacs-addon/.direnv
 /maxwell/_build/
 /maxwell/maxwell
+.wakatime-project
