@@ -30,6 +30,11 @@ _Avoid_: column, stage, lane
 One piece of work on a list. Moving it to another list records its progress.
 _Avoid_: task, ticket, item. "Task" is a planning level in the organisation's tracker.
 
+**Deletion**:
+Removing a board, list or card for good, with everything it holds. Unlike Trello, EpiTrello has
+no archive to restore it from.
+_Avoid_: archive, close (a board)
+
 ### People
 
 **User**:
