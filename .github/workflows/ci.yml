@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: renman-ymd/jj-vet@v2
+
+  # A commit title belongs to one commit, so this needs the pull request's whole
+  # range, which a depth-1 checkout does not have. Commits on main were titled by
+  # /merge, which applies the same rule.
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: renman-ymd/jj-vet@v2
+        with:
+          stage: commits
