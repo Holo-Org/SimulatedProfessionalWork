@@ -15,6 +15,13 @@ jobs:
       - uses: actions/checkout@v7
       - uses: renman-ymd/jj-vet@v2
 
+  packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix build --print-build-logs .#web .#server .#checks.x86_64-linux.bun-nix
+
   # A commit title belongs to one commit, so this needs the pull request's whole
   # range, which a depth-1 checkout does not have. Commits on main were titled by
   # /merge, which applies the same rule.
