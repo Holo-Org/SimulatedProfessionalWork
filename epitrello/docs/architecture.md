@@ -69,6 +69,16 @@ checks, and its NixOS module deploys EpiTrello.
 **jj-vet** runs the checks, declared once in the repository's `jj-vet.toml`: before a push, and in
 CI.
 
+**Hugo**, with the Hextra theme, builds the user guide from Markdown in `guide/` into a static site,
+published to GitHub Pages at <https://holo-org.github.io/SimulatedProfessionalWork/> on every push
+to `main`, from D08. The guide describes what is on `main`, in the languages the interface speaks,
+and is organised by [Diátaxis](https://diataxis.fr/): tutorials, how-to guides, reference and
+explanation. Its Markdown links relative to each other, so it reads the same on GitHub, where the
+`links` check covers it, and on the site. Nix builds it without a network: Hextra and FlexSearch,
+the search library Hextra would otherwise fetch from a CDN, are pinned by hash. The guide never runs
+on EpiTrello's host and sets no cookie, so living on another origin leaves the web app's and API's
+shared origin as it is.
+
 ## Not decided yet
 
 The API's contract, how the web app's files are served in production on the API's

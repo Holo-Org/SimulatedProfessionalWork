@@ -51,8 +51,9 @@ project follows from it.
 | 9 | **MVP — shared boards** | Members: sharing a board with another user; assigning a card to members | Two users working on one board |
 | 10 | Buffer and delivery | Whatever slipped, the user guide, the extras in order | Everything, from a fresh clone |
 
-**A feature is done once the user guide describes it.** The guide grows with each sprint rather than
-being written at the end.
+**A feature is done once the user guide describes it**: a how-to guide for each thing a user does with
+it, its rules in the reference, and an explanation of each way it departs from Trello. The guide
+grows with each sprint rather than being written at the end.
 
 **The decisions come before the code they shape.** What the MVP depends on but is not yet decided
 (storage, accounts, drag and drop, the API's contract, where the guide lives, how deployment works)

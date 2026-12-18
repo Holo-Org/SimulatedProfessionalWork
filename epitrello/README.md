@@ -9,6 +9,7 @@ EpiTrello is the Trello clone from the catalogue of Epitech's B-PRO-500 module.
 
 | | |
 |---|---|
+| [User guide](https://holo-org.github.io/SimulatedProfessionalWork/) | How to use EpiTrello, feature by feature. |
 | [Roadmap](docs/roadmap.md) | The sprints, one per defence: the MVP, the risks and the working days. |
 | [Architecture](docs/architecture.md) | How the pieces fit together, and the role of each technology. |
 | [Decisions](docs/adr/) | Why EpiTrello is built the way it is, with the alternatives rejected. |
