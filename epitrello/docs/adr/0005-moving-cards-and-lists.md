@@ -71,8 +71,8 @@ mouse, touch and keyboard with the store and the DOM in agreement
 - Every move writes as many rows as positions it shifts.
 - Two members moving cards in one list at once each see their own move, then the server's order;
   neither sees the other's until the board is loaded again.
-- Vitest's jsdom has no layout, so dragging is not tested automatically: the order logic, the Move
-  control and the server's move are, and dragging is checked by hand at each defence. Tests in a
-  real browser are an open question.
+- Vitest's jsdom has no layout, so it tests the order logic, the Move control and the server's
+  move, and Playwright Test drags cards and lists in Chromium
+  ([architecture](../architecture.md)).
 - Moving a card to another board, an extra after the MVP, extends the Move control and the server's
   check rather than the drag module.

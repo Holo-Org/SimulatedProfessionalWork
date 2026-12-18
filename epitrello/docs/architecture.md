@@ -41,6 +41,14 @@ files in `web/dist/client`. In its start mode, the plugin generates the entries 
 
 **Vitest**, with jsdom and `@solidjs/testing-library`, tests the web app's components.
 
+**Playwright Test** drives the web app in a real browser, for what jsdom cannot lay out, such as
+dragging a card, and can take the user guide's screenshots in the same run. From D09, it runs in the
+`ci` stage in nixpkgs' Chromium headless shell, which the `ci` devShell puts on
+`PLAYWRIGHT_BROWSERS_PATH`. Each Playwright release looks for its own browser revision, so
+`@playwright/test` is pinned exactly to nixpkgs' `playwright-driver`, and an update of the flake
+that moves one moves the other
+([research](https://github.com/Holo-Org/SimulatedProfessionalWork/tree/research/browser-tests-through-nix)).
+
 **Elysia 2** routes the API's requests and validates their input. Its tests call the app itself
 through `app.handle`, with no network.
 
