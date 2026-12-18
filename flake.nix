@@ -93,6 +93,33 @@
             '';
           };
 
+          coverage = pkgs.stdenv.mkDerivation {
+            pname = "epitrello-coverage";
+            version = "0.0.0";
+            src = epitrello;
+            nativeBuildInputs = [
+              pkgs.bun
+              pkgs.nodejs-slim
+            ];
+            buildPhase = ''
+              runHook preBuild
+              cp -a ${self.packages.${system}.node-modules}/. .
+              chmod -R u+w .
+              (cd web && node node_modules/vitest/vitest.mjs run --coverage)
+              (cd server && bun test --coverage --coverage-reporter=text --coverage-reporter=lcov)
+              runHook postBuild
+            '';
+            # Each runner names files from its own package; Codecov needs them from the
+            # repository's root.
+            installPhase = ''
+              runHook preInstall
+              mkdir $out
+              sed 's|^SF:|SF:epitrello/web/|' web/coverage/lcov.info > $out/web.lcov
+              sed 's|^SF:|SF:epitrello/server/|' server/coverage/lcov.info > $out/server.lcov
+              runHook postInstall
+            '';
+          };
+
           server = bun.mkDerivation {
             pname = "epitrello-server";
             version = "0.0.0";
