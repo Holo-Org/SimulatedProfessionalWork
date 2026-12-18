@@ -19,5 +19,7 @@ in `web/node_modules/solid-js/`: `CHEATSHEET.md` and the skills under `skills/`.
 
 ## Elysia 2
 
-Elysia is a pinned release candidate, and its website documents the 1.4 line. When the two disagree,
-the installed package's types in `server/node_modules/elysia/` are the authority.
+Elysia is a pinned release candidate. Its documentation for version 2 is at
+[next.elysiajs.com](https://next.elysiajs.com/table-of-content/), while elysiajs.com documents the 1.4
+line. When the documentation and the installed package's types in `server/node_modules/elysia/`
+disagree, the types are the authority.
