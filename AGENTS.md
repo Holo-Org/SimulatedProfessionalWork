@@ -47,7 +47,15 @@ jj-vet vet --stage ci -r 'main@origin..@'
 ```
 
 The tools come from the `ci` devShell of [`flake.nix`](flake.nix). direnv loads its `default`
-devShell, which adds jj-vet; outside direnv, prefix commands with `nix develop .#ci -c`.
+devShell, which adds jj-vet. Outside direnv, enter it the way [`.envrc`](.envrc) does, through
+jj's git store at the working copy's commit. A bare `nix develop` reads this folder, which has no
+`.git`, as a path flake, and copies all of it into the Nix store, `.jj/` and `node_modules/`
+included ([ADR 0002](epitrello/docs/adr/0002-flake-at-the-root.md)):
+
+```bash
+rev=$(jj log -r @ --no-graph -T commit_id)
+nix develop "git+file://$(jj git root)?ref=refs/jj/keep/${rev}&rev=${rev}" -c <command>
+```
 
 ## Skills
 
