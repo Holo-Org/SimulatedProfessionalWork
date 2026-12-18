@@ -49,6 +49,12 @@ state directory, `/var/lib/epitrello/`, and in development into `server/.data/`.
 systemd timer snapshots the database every night with SQLite's online backup and keeps seven days of
 snapshots, which is also how a bad migration is undone.
 
+**Signing in** is EpiTrello's own code ([ADR 0004](adr/0004-usernames-passwords-and-sessions-in-house.md)):
+a username and a password hashed with `Bun.password`'s argon2id, and a session kept as a row in
+SQLite, whose opaque token the browser holds in an `HttpOnly` cookie. The web app and the API share
+one origin, through Vite's proxy in development, so the server sends no CORS headers and refuses any
+request other than `GET` or `HEAD` whose `Origin` is not its own.
+
 **Biome** formats and lints the whole workspace, from one configuration.
 
 **Nix** provides the toolchain, from the flake at the repository's root
@@ -60,6 +66,6 @@ CI.
 
 ## Not decided yet
 
-Accounts and sign-in, drag and drop, the API's contract, how the web app's files are
-served in production, and how deployment works are open questions on the wayfinder map. This page
-records each answer once it is made.
+Drag and drop, the API's contract, how the web app's files are served in production on the API's
+origin, and how deployment works are open questions on the wayfinder map. This page records each
+answer once it is made.
