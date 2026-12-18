@@ -72,7 +72,10 @@ request other than `GET` or `HEAD` whose `Origin` is not its own.
 
 **Nix** provides the toolchain, from the flake at the repository's root
 ([ADR 0002](adr/0002-flake-at-the-root.md)). From D07 it also builds the packages and runs the
-checks, and its NixOS module deploys EpiTrello.
+checks, and its NixOS module deploys EpiTrello. **bun2nix** turns `bun.lock` into `bun.nix`, from
+which Nix fetches every package without a network; it is pinned to the commit of
+nix-community/bun2nix#110, since no release yet reads the lockfile Bun 1.4 writes
+([research](research/bun2nix.md)).
 
 **jj-vet** runs the checks, declared once in the repository's `jj-vet.toml`: before a push, and in
 CI.

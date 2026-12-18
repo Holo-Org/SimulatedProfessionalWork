@@ -1,5 +1,5 @@
 {
-  description = "EpiTrello's toolchain, and later its packages, checks and NixOS module";
+  description = "EpiTrello's toolchain, packages and checks, and later its NixOS module";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -7,19 +7,94 @@
       url = "github:renman-ymd/jj-vet";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # nix-community/bun2nix#110, which reads the lockfile Bun 1.4 writes. Back to
+    # nix-community/bun2nix once a release includes it.
+    bun2nix = {
+      url = "github:Mic92/bun2nix/0456acb1b7394fc14c414b056aa889df5124943a";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, jj-vet, ... }:
+    {
+      nixpkgs,
+      jj-vet,
+      bun2nix,
+      ...
+    }:
     let
+      inherit (nixpkgs) lib;
       systems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system} system);
+      forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system} system);
+
+      epitrello = lib.fileset.toSource {
+        root = ./epitrello;
+        fileset = lib.fileset.unions [
+          ./epitrello/package.json
+          ./epitrello/bun.lock
+          ./epitrello/tsconfig.base.json
+          ./epitrello/web
+          ./epitrello/server
+        ];
+      };
     in
     {
+      packages = forAllSystems (
+        pkgs: system:
+        let
+          bun = bun2nix.packages.${system}.default;
+          bunDeps = bun.fetchBunDeps { bunNix = ./epitrello/bun.nix; };
+        in
+        {
+          web = pkgs.stdenv.mkDerivation {
+            pname = "epitrello-web";
+            version = "0.0.0";
+            src = epitrello;
+            inherit bunDeps;
+            nativeBuildInputs = [
+              bun.hook
+              pkgs.nodejs-slim
+            ];
+            dontUseBunBuild = true;
+            dontUseBunCheck = true;
+            buildPhase = ''
+              runHook preBuild
+              (cd web && node node_modules/vite/bin/vite.js build)
+              runHook postBuild
+            '';
+            installPhase = ''
+              runHook preInstall
+              cp -r web/dist/client $out
+              runHook postInstall
+            '';
+          };
+
+          server = bun.mkDerivation {
+            pname = "epitrello-server";
+            version = "0.0.0";
+            src = epitrello;
+            inherit bunDeps;
+            module = "server/src/index.ts";
+          };
+        }
+      );
+
+      checks = forAllSystems (
+        pkgs: system: {
+          bun-nix = pkgs.runCommand "bun-nix-matches-bun-lock" {
+            nativeBuildInputs = [ bun2nix.packages.${system}.default ];
+          } ''
+            bun2nix --lock-file ${./epitrello/bun.lock} --output-file bun.nix
+            diff -u ${./epitrello/bun.nix} bun.nix
+            touch $out
+          '';
+        }
+      );
+
       devShells = forAllSystems (
         pkgs: system:
         let
@@ -38,6 +113,7 @@
             inputsFrom = [ ci ];
             packages = [
               jj-vet.packages.${system}.default
+              bun2nix.packages.${system}.default
               pkgs.nushell
             ];
           };
