@@ -17,6 +17,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       jj-vet,
       bun2nix,
@@ -50,6 +51,25 @@
           bunDeps = bun.fetchBunDeps { bunNix = ./epitrello/bun.nix; };
         in
         {
+          node-modules = pkgs.stdenv.mkDerivation {
+            pname = "epitrello-node-modules";
+            version = "0.0.0";
+            src = epitrello;
+            inherit bunDeps;
+            nativeBuildInputs = [ bun.hook ];
+            dontUseBunBuild = true;
+            dontUseBunCheck = true;
+            dontFixup = true;
+            installPhase = ''
+              runHook preInstall
+              mkdir -p $out/web $out/server
+              cp -a node_modules $out/
+              cp -a web/node_modules $out/web/
+              cp -a server/node_modules $out/server/
+              runHook postInstall
+            '';
+          };
+
           web = pkgs.stdenv.mkDerivation {
             pname = "epitrello-web";
             version = "0.0.0";
@@ -84,13 +104,23 @@
       );
 
       checks = forAllSystems (
-        pkgs: system: {
+        pkgs: system:
+        {
           bun-nix = pkgs.runCommand "bun-nix-matches-bun-lock" {
             nativeBuildInputs = [ bun2nix.packages.${system}.default ];
           } ''
             bun2nix --lock-file ${./epitrello/bun.lock} --output-file bun.nix
             diff -u ${./epitrello/bun.nix} bun.nix
             touch $out
+          '';
+        }
+        // jj-vet.lib.checks {
+          inherit pkgs;
+          src = jj-vet.lib.source ./.;
+          toolchain = self.devShells.${system}.ci;
+          setup = ''
+            cp -a ${self.packages.${system}.node-modules}/. epitrello/
+            chmod -R u+w epitrello
           '';
         }
       );
