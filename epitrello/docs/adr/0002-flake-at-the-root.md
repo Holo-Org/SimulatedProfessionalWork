@@ -9,18 +9,24 @@ into the store on every evaluation, `.jj/` and `node_modules/` included. The `.e
 loading the flake from the git store jj keeps, pinned to the working copy's commit:
 
 ```bash
-use flake "git+file://$(jj git root)?rev=$(jj log -r @ --no-graph -T commit_id)&allRefs=1"
+rev=$(jj log -r @ --no-graph -T commit_id)
+use flake "git+file://$(jj git root)?ref=refs/jj/keep/${rev}&rev=${rev}"
 ```
 
 That copy holds only what jj tracks, so `.jj/`, `node_modules/` and every ignored file stay out. It
 also means a change that jj has not recorded in a commit is not in the store: commit, or let jj
 snapshot the working copy, before expecting the shell to see it.
 
+The ref is named because the store's `HEAD` points at a branch that does not exist. Without a ref,
+Lix 2.95.4 picks one of jj's `refs/jj/keep/*` at random, locks the input to it, and warns that it
+cannot update its cached head. jj keeps a ref of that name for every commit it has recorded, the
+working copy's included.
+
 Builds that need EpiTrello's sources go through the same store, pinned to the commit to build:
 
 ```bash
 rev=$(jj log -r @ --no-graph -T commit_id)
-nix build "git+file://$(jj git root)?rev=$rev&allRefs=1#…"
+nix build "git+file://$(jj git root)?ref=refs/jj/keep/${rev}&rev=${rev}#…"
 ```
 
 In CI the checkout is a plain git repository, so the flake sees the tracked files directly; the
