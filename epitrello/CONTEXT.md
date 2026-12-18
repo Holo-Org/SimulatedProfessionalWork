@@ -76,5 +76,23 @@ _Avoid_: login, token
 
 **Member**:
 A user with access to a board, and the only kind of user a card on that board can be assigned
-to.
+to. To anyone else, the board does not exist.
 _Avoid_: collaborator, participant, user (for this role)
+
+**Owner**:
+The member who created a board, and the only one who may delete it or remove another member.
+_Avoid_: admin, creator
+
+**Sharing**:
+Making a user a member of a board, by their username. They are a member at once, with nothing to
+accept.
+_Avoid_: invite, invitation
+
+**Leaving**, **removing**:
+A member other than the owner ending their own membership of a board, and the owner ending
+another member's. Either way, they stop being an assignee of the board's cards.
+_Avoid_: kick, quit, unshare
+
+**Assignee**:
+A member a card is assigned to. A card has any number of assignees, none included.
+_Avoid_: owner (of a card), responsible
