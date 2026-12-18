@@ -30,6 +30,11 @@ base configuration, `tsconfig.base.json`.
 **Solid 2** renders the web app with fine-grained reactivity: a change updates the text or attribute
 that depends on it, with no virtual DOM. `@solidjs/router` 2 maps URLs to pages.
 
+**dnd-kit**, through `@dnd-kit/dom` alone, drags cards and lists by pointer, touch and keyboard
+([ADR 0005](adr/0005-moving-cards-and-lists.md)). No library written for Solid works on Solid 2, so one module
+of the web app owns a board's drag manager and reports each move; the components never import
+dnd-kit ([research](https://github.com/Holo-Org/SimulatedProfessionalWork/tree/research/dnd-kit-on-solid-2)).
+
 **Vite**, with `@solidjs/vite-plugin`, serves the web app in development and builds it into static
 files in `web/dist/client`. In its start mode, the plugin generates the entries around
 `src/App.tsx` and `src/Document.tsx`, so there is no `index.html`.
@@ -66,6 +71,6 @@ CI.
 
 ## Not decided yet
 
-Drag and drop, the API's contract, how the web app's files are served in production on the API's
+The API's contract, how the web app's files are served in production on the API's
 origin, and how deployment works are open questions on the wayfinder map. This page records each
 answer once it is made.

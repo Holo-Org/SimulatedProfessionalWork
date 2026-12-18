@@ -30,6 +30,16 @@ _Avoid_: column, stage, lane
 One piece of work on a list. Moving it to another list records its progress.
 _Avoid_: task, ticket, item. "Task" is a planning level in the organisation's tracker.
 
+**Position**:
+A card's place in its list, counted from the top, or a list's place on its board, counted from
+the left.
+_Avoid_: index, rank, order (for one card's place)
+
+**Moving**:
+Changing a card's list or its position in its list, or a list's position on its board, whichever
+way the user does it. Dragging is one way of moving.
+_Avoid_: drag, drop, reorder (for the act itself)
+
 **Deletion**:
 Removing a board, list or card for good, with everything it holds. Unlike Trello, EpiTrello has
 no archive to restore it from.
