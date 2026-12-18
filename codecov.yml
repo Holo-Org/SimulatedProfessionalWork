@@ -1,0 +1,16 @@
+codecov:
+  notify:
+    after_n_builds: 2
+
+coverage:
+  status:
+    project:
+      default: false
+      floor:
+        target: 60%
+      drop:
+        target: auto
+        threshold: 10%
+    patch:
+      default:
+        informational: true
