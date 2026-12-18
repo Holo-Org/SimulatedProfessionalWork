@@ -1,0 +1,79 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+
+===== restore on (default) =====
+1 mouse A1 -> list2 pos2
+  store: {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C1","C2","C3"]}
+  dom:   {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C1","C2","C3"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+2 mouse reorder C1 -> after C3
+  store: {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C2","C3","C1"]}
+  dom:   {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C2","C3","C1"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+2b mouse B1 -> lower half of A2 (list 1)
+  store: {"l1":["B1","A2","A3"],"l2":["A1","B2"],"l3":["C2","C3","C1"]}
+  dom:   {"l1":["B1","A2","A3"],"l2":["A1","B2"],"l3":["C2","C3","C1"]}
+  store==dom: true  matches expected: null  leftover dnd styles/attrs: []
+2c l2 emptied (expect l2 = [])
+  store: {"l1":["B1","A2","A3"],"l2":[],"l3":["C2","B2","A1","C3","C1"]}
+  dom:   {"l1":["B1","A2","A3"],"l2":[],"l3":["C2","B2","A1","C3","C1"]}
+  store==dom: true  matches expected: null  leftover dnd styles/attrs: []
+2d C3 -> A2 first (sanity)
+  store: {"l1":["B1","C3","A2","A3"],"l2":[],"l3":["C2","B2","A1","C1"]}
+  dom:   {"l1":["B1","C3","A2","A3"],"l2":[],"l3":["C2","B2","A1","C1"]}
+  store==dom: true  matches expected: null  leftover dnd styles/attrs: []
+2e drag A2 onto the empty list 2
+  store: {"l1":["B1","C3","A3"],"l2":["A2"],"l3":["C2","B2","A1","C1"]}
+  dom:   {"l1":["B1","C3","A3"],"l2":["A2"],"l3":["C2","B2","A1","C1"]}
+  store==dom: true  matches expected: null  leftover dnd styles/attrs: []
+
+===== restore OFF (?norestore) =====
+1 mouse A1 -> list2 pos2
+  store: {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C1","C2","C3"]}
+  dom:   {"l1":["A2","A3"],"l2":["B1","A1","A1","B2"],"l3":["C1","C2","C3"]}
+  store==dom: false  matches expected: true  leftover dnd styles/attrs: []
+2 mouse reorder C1 -> after C3
+  store: {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C2","C3","C1"]}
+  dom:   {"l1":["A2","A3"],"l2":["B1","A1","A1","B2"],"l3":["C2","C3","C1"]}
+  store==dom: false  matches expected: true  leftover dnd styles/attrs: []
+2b mouse B1 -> lower half of A2 (list 1)
+  store: {"l1":["B1","A2","A3"],"l2":["A1","B2"],"l3":["C2","C3","C1"]}
+  dom:   {"l1":["B1","B1","A2","A3"],"l2":["A1","A1","B2"],"l3":["C2","C3","C1"]}
+  store==dom: false  matches expected: null  leftover dnd styles/attrs: []
+
+===== 3 touch (CDP Input.dispatchTouchEvent, hasTouch context) =====
+3a quick drag (no hold) A1 -> B2 (expect unchanged)
+  store: {"l1":["A1","A2","A3"],"l2":["B1","B2"],"l3":["C1","C2","C3"]}
+  dom:   {"l1":["A1","A2","A3"],"l2":["B1","B2"],"l3":["C1","C2","C3"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+3b hold 450ms then drag A1 -> list2 pos2
+  store: {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C1","C2","C3"]}
+  dom:   {"l1":["A2","A3"],"l2":["B1","A1","B2"],"l3":["C1","C2","C3"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+  pointerTypes seen on pointerdown: ["touch","touch"]
+
+===== 4 keyboard =====
+  card attrs: class=card data-card=A1 data-testid=card-A1 tabindex=0 role=button aria-roledescription=draggable aria-describedby=dnd-kit-description-0 aria-pressed=false aria-grabbed=false aria-disabled=false
+  live regions before: [{"role":"status","live":"polite","id":"dnd-kit-announcement-0","text":""}]
+  live after pickup: [{"role":"status","live":"polite","id":"dnd-kit-announcement-0","text":"Picked up draggable item A1."}]
+  after ArrowRight: dom={"l1":["A2","A1","A1","A3"],"l2":["B1","B2"],"l3":["C1","C2","C3"]}
+  live after ArrowRight: [{"role":"status","live":"polite","id":"dnd-kit-announcement-0","text":"Picked up draggable item A1."}]
+  after ArrowUp: dom={"l1":["A1","A1","A2","A3"],"l2":["B1","B2"],"l3":["C1","C2","C3"]}
+  after ArrowRight #2: dom={"l1":["A2","A3"],"l2":["A1","A1","B1","B2"],"l3":["C1","C2","C3"]}
+  live after ArrowUp: [{"role":"status","live":"polite","id":"dnd-kit-announcement-0","text":"Picked up draggable item A1."}]
+  live after drop: [{"role":"status","live":"polite","id":"dnd-kit-announcement-0","text":"Draggable item A1 was dropped over droppable target A1"}]
+4 keyboard A1: Space, Right, Up, Right, Space (expect l2 = A1,B1,B2)
+  store: {"l1":["A2","A3"],"l2":["A1","B1","B2"],"l3":["C1","C2","C3"]}
+  dom:   {"l1":["A2","A3"],"l2":["A1","B1","B2"],"l3":["C1","C2","C3"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+4b keyboard C1: Enter, Down, Enter (expect l3 = C2,C1,C3)
+  store: {"l1":["A2","A3"],"l2":["A1","B1","B2"],"l3":["C2","C1","C3"]}
+  dom:   {"l1":["A2","A3"],"l2":["A1","B1","B2"],"l3":["C2","C1","C3"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+4c keyboard C2: Space, Left, Escape (expect unchanged vs 4b)
+  store: {"l1":["A2","A3"],"l2":["A1","B1","B2"],"l3":["C2","C1","C3"]}
+  dom:   {"l1":["A2","A3"],"l2":["A1","B1","B2"],"l3":["C2","C1","C3"]}
+  store==dom: true  matches expected: true  leftover dnd styles/attrs: []
+  live after cancel: [{"role":"status","live":"polite","id":"dnd-kit-announcement-0","text":"Dragging was cancelled. Draggable item C2 was dropped."}]
+
+CONSOLE errors/warnings:
+(none)

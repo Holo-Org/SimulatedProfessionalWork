@@ -1,0 +1,16 @@
+{
+	"name": "proto-dndkit",
+	"private": true,
+	"type": "module",
+	"scripts": { "dev": "vite" },
+	"dependencies": {
+		"@dnd-kit/dom": "0.5.4",
+		"@solidjs/web": "2.0.4",
+		"solid-js": "2.0.4"
+	},
+	"devDependencies": {
+		"@solidjs/vite-plugin": "3.0.1",
+		"vite": "^8.4.1",
+		"typescript": "^5"
+	}
+}

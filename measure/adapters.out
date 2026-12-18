@@ -1,0 +1,30 @@
+== @dnd-kit/solid@0.5.4 (peer: {"solid-js":"^1.8.0"})
+import { createComponent, Dynamic, memo } from 'solid-js/web'
+import { createContext, splitProps, createMemo, onCleanup, createEffect, useContext, createSignal, Show, on, batch, untrack } from 'solid-js'
+import { createSignal, createEffect, on } from 'solid-js'
+import { createSignal, createMemo, createEffect, untrack, onCleanup } from 'solid-js'
+== @thisbeyond/solid-dnd@0.7.5 (peer: {"solid-js":"^1.5"})
+from "solid-js"
+import { Portal as Portal2 } from "solid-js/web"
+import { Portal } from "solid-js/web"
+import { Show } from "solid-js"
+import { createComponent, memo, Portal, insert, effect, className, style, template, use } from 'solid-js/web'
+import { createContext, mergeProps, useContext, onMount, onCleanup, createSignal, Show, createEffect, untrack, For, batch } from 'solid-js'
+import { createEffect as createEffect5, onCleanup as onCleanup4, onMount as onMount4 } from "solid-js"
+import { createStore as createStore2 } from "solid-js/store"
+import { createStore } from "solid-js/store"
+import { createStore } from 'solid-js/store'
+import { onCleanup, onMount } from "solid-js"
+== solid-sortablejs@2.1.8 (peer: {"solid-js":"^1.6.0"})
+from "solid-js"
+import { splitProps, onMount, onCleanup, createEffect, For } from 'solid-js'
+import { template, use, spread, mergeProps, insert, createComponent, effect, setAttribute } from 'solid-js/web'
+== @neodrag/solid@2.3.1 (peer: {"solid-js":"^1.0.0"})
+import { onCleanup, createEffect } from 'solid-js'
+-- its createEffect calls, and whether its README or types mention drop targets, sorting or the keyboard:
+334:    createEffect(() => update(options()));
+neodrag_solid/package/README.md:0
+neodrag_solid/package/dist/index.d.ts:0
+== solid-dnd-directive@0.2.0 (peer: {"solid-js":"^1.0.0"})
+import { createEffect, createRenderEffect, onMount, onCleanup } from "solid-js"
+import { onMount, onCleanup, createEffect, createRenderEffect } from 'solid-js'
