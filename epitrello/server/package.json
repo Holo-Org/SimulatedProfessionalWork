@@ -6,6 +6,7 @@
 		"dev": "bun --watch src/index.ts",
 		"start": "bun src/index.ts",
 		"test": "bun test",
+		"coverage": "bun test --coverage --coverage-reporter=text --coverage-reporter=lcov",
 		"typecheck": "tsc -p ."
 	},
 	"dependencies": {

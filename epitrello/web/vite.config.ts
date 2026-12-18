@@ -22,5 +22,10 @@ export default defineConfig(({ mode }) => ({
 	test: {
 		environment: "jsdom",
 		setupFiles: ["./vitest-setup.ts"],
+		coverage: {
+			provider: "v8",
+			include: ["src/**"],
+			reporter: ["text", "lcov"],
+		},
 	},
 }));
