@@ -28,3 +28,22 @@ bun run --cwd server dev
 ```
 
 Each package's own scripts are in its `package.json`.
+
+## Building it with Nix
+
+The flake builds the web app's static files as `web`, and the server as `server`, a single
+executable compiled by Bun. It reads the packages from `bun.nix`, which bun2nix generates from
+`bun.lock`: after any change to `bun.lock`, regenerate it from this folder, in the devShell, or the
+flake's `bun-nix` check fails.
+
+```bash
+bun2nix --lock-file bun.lock --output-file bun.nix
+```
+
+Build through jj's git store, as the root `.envrc` does, so that only the files jj tracks are copied
+into the Nix store ([ADR 0002](docs/adr/0002-flake-at-the-root.md)):
+
+```bash
+rev=$(jj log -r @ --no-graph -T commit_id)
+nix build "git+file://$(jj git root)?ref=refs/jj/keep/${rev}&rev=${rev}#server"
+```
