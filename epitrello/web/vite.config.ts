@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => ({
 						],
 					},
 				}
-			: {},
+			: { proxy: { "/health": "http://localhost:3000" } },
 	test: {
 		environment: "jsdom",
 		setupFiles: ["./vitest-setup.ts"],
