@@ -1,0 +1,12 @@
+{
+	"name": "proto-playwright-test",
+	"private": true,
+	"type": "module",
+	"scripts": { "dev": "vite", "test": "playwright test" },
+	"dependencies": { "@dnd-kit/dom": "0.5.4", "@solidjs/web": "2.0.4", "solid-js": "2.0.4" },
+	"devDependencies": {
+		"@playwright/test": "1.64.1",
+		"@solidjs/vite-plugin": "3.0.1",
+		"vite": "^8.4.1"
+	}
+}

@@ -1,0 +1,41 @@
+bun 1.4.4, node v24.22.3, PLAYWRIGHT_BROWSERS_PATH:
+chromium_headless_shell-1248
+Version 1.64.1
+vitest/5.1.2 darwin-arm64 node-v24.22.3
+=== shell .#default: Playwright Test
+  ✓  1 [chromium] › tests/drag.spec.ts:13:1 › a card dragged by mouse to another list moves in the store and the DOM (608ms)
+  1 passed (2.8s)
+=== shell .#default: Vitest browser mode
+      Tests  1 passed (1)
+=== shell .#chromium-both: Playwright Test
+  ✓  1 [chromium] › tests/drag.spec.ts:13:1 › a card dragged by mouse to another list moves in the store and the DOM (599ms)
+  1 passed (1.3s)
+=== shell .#chromium-both: Vitest browser mode
+      Tests  1 passed (1)
+=== shell .#browsers-chromium: Playwright Test
+  ✘  1 [chromium] › tests/drag.spec.ts:13:1 › a card dragged by mouse to another list moves in the store and the DOM (0ms)
+    Error: browserType.launch: Executable doesn't exist at /nix/store/479c8cqhv6v39np745bad6h6cnz81pmk-playwright-browsers/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell
+  1 failed
+=== shell .#browsers-chromium: Vitest browser mode
+Error: browserType.launch: Executable doesn't exist at /nix/store/479c8cqhv6v39np745bad6h6cnz81pmk-playwright-browsers/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ ❯ BrowserWorker.runTests node_modules/vitest/dist/chunks/index.6pLw0FLK.js:4659:3
+Serialized Error: { log: [] }
+      Tests  no tests
+=== control: the board does not put the element back (NORESTORE)
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 0
+    + Received  + 1
+    +     "A1",
+  1 failed
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { l1: [ 'A2', 'A3' ], …(2) } to deeply equal { l1: [ 'A2', 'A3' ], …(2) }
+      Tests  1 failed (1)
+=== control: @playwright/test 1.66.1, npm's latest, against nixpkgs' 1.64.1 browsers
+Version 1.66.1
+    Error: browserType.launch: Executable doesn't exist at /nix/store/4jcdghxmq61fx4m02yyldfa3nsn7ilw1-playwright-browsers/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+  1 failed
+=== control: playwright 1.66.1 under Vitest's provider, against nixpkgs' 1.64.1 browsers
+Version 1.66.1
+Error: browserType.launch: Executable doesn't exist at /nix/store/4jcdghxmq61fx4m02yyldfa3nsn7ilw1-playwright-browsers/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell
+ ❯ BrowserWorker.runTests node_modules/vitest/dist/chunks/index.6pLw0FLK.js:4659:3
+Serialized Error: { log: [] }

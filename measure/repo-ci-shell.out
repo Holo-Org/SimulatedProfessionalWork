@@ -1,0 +1,6 @@
+checkout at f6c00ce8376a epitrello: decide how boards are shared and what members may do (#93)
+browsers: /nix/store/4jcdghxmq61fx4m02yyldfa3nsn7ilw1-playwright-browsers
+bun 1.4.4, node v24.22.3 from /nix/store/d9gkvl4kfkfmdwj0g2wf9q0k9bhy71p7-nodejs-slim-24.22.3/bin
+  ✓  1 [chromium] › tests/drag.spec.ts:13:1 › a card dragged by mouse to another list moves in the store and the DOM (747ms)
+  1 passed (3.0s)
+      Tests  1 passed (1)

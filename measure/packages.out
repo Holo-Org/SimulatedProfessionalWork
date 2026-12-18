@@ -1,0 +1,33 @@
+=== nixpkgs github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd
+playwright-driver.version = 1.64.1
+playwright-test.version = 1.64.1
+nodejs-slim.version = 24.22.3
+bun.version = 1.4.4
+=== outputs, and whether cache.nixos.org holds them
+aarch64-darwin playwright-test: cached, download 2607442 B, unpacked 18756624 B (/nix/store/1bkp790fh7w6538myaxa41mmcprwjhg2-playwright-test-1.64.1)
+aarch64-darwin playwright-driver.browsers: cached, download 357 B, unpacked 1352 B (/nix/store/jd1i4fzl47zq60y54phyriawqvrj23vz-playwright-browsers)
+aarch64-darwin playwright-driver.browsers-chromium: not cached (/nix/store/479c8cqhv6v39np745bad6h6cnz81pmk-playwright-browsers)
+aarch64-darwin playwright-driver.components.chromium: cached, download 176107770 B, unpacked 382913400 B (/nix/store/fxzrqfwbspbsavdwjdidz880agmap24x-source)
+aarch64-darwin playwright-driver.components.chromium-headless-shell: cached, download 94173329 B, unpacked 213064288 B (/nix/store/f1s2bkrhynnbs4daw4k2r0r7l9njxlla-source)
+aarch64-darwin playwright-driver.components.firefox: cached, download 104863750 B, unpacked 308434848 B (/nix/store/7p3vxwqhpkp09zpr4g6bfmyzj3cmph8v-source)
+aarch64-darwin playwright-driver.components.webkit: cached, download 69440982 B, unpacked 298417128 B (/nix/store/c7vp3ah33c0z5izrczi25i3s28asz5c2-source)
+x86_64-linux playwright-test: cached, download 2607539 B, unpacked 18756624 B (/nix/store/9qh1n25irdkfv1hs5wfwz6qb8f2vb7ix-playwright-test-1.64.1)
+x86_64-linux playwright-driver.browsers: cached, download 388 B, unpacked 1400 B (/nix/store/7smgq9p7vkbgcayr193w07a9nzsvqjpx-playwright-browsers)
+x86_64-linux playwright-driver.browsers-chromium: not cached (/nix/store/03kl2v35j8mvn4qmpmgw3xm0mz04prjk-playwright-browsers)
+x86_64-linux playwright-driver.components.chromium: cached, download 148072438 B, unpacked 420426056 B (/nix/store/7ncpsr4gy2a6g9v6b8d3plsha1ks390y-playwright-chromium)
+x86_64-linux playwright-driver.components.chromium-headless-shell: cached, download 87716969 B, unpacked 285430856 B (/nix/store/3q2whqdxzr01w80alw7j0w67i8lxaqcv-playwright-chromium-headless-shell)
+x86_64-linux playwright-driver.components.firefox: cached, download 89167246 B, unpacked 325127264 B (/nix/store/7dscmkj20l0fv1913mm6mhc9q1cc1lv7-playwright-firefox)
+x86_64-linux playwright-driver.components.webkit: cached, download 36712837 B, unpacked 140265936 B (/nix/store/jdgb76ky4b3kyv4hv5x2xlilnlq46mmd-playwright-webkit)
+=== closure of the headless shell, unpacked
+/nix/store/f1s2bkrhynnbs4daw4k2r0r7l9njxlla-source	 203.2M
+/nix/store/3q2whqdxzr01w80alw7j0w67i8lxaqcv-playwright-chromium-headless-shell	 430.0M
+=== npm dist-tags
+@playwright/test: {"latest":"1.66.1","beta":"1.66.0-beta-1797548503000","next":"1.67.0-alpha-2026-12-18"}
+playwright: {"latest":"1.66.1","beta":"1.66.0-beta-1797548724000","next":"1.67.0-alpha-2026-12-18"}
+vitest: {"latest":"5.1.2","beta":"5.2.0-beta.3","next":null}
+@vitest/browser-playwright: {"latest":"5.1.2","beta":"5.2.0-beta.3","next":null}
+@vitest/browser-playwright@5.1.2 peers: {"vitest":"5.1.2","playwright":"*"}
+=== browser revisions each playwright-core expects (packages/playwright-core/browsers.json)
+1.64.1: ["chromium-1248 (156.0.8078.4)","chromium-headless-shell-1248 (156.0.8078.4)"]
+1.65.0: ["chromium-1254 (158.0.8127.18)","chromium-headless-shell-1254 (158.0.8127.18)"]
+1.66.1: ["chromium-1260 (161.0.8219.4)","chromium-headless-shell-1260 (161.0.8219.4)"]

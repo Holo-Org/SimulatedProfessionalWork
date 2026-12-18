@@ -1,0 +1,4 @@
+nixpkgs     478c8314389ef60a6286b825d8ab363ab62f73bd  (EpiTrello's flake.lock on main f6c00ce8)
+playwright  npm @playwright/test, playwright and playwright-core 1.64.1, installed by prototype/pw and prototype/vb
+vitest      npm vitest, @vitest/browser and @vitest/browser-playwright 5.1.2, installed by prototype/vb
+jj-vet      v2.4.2 (704382e13131f90e7285387f27d4815688206600)
