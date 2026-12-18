@@ -47,3 +47,6 @@ into the Nix store ([ADR 0002](docs/adr/0002-flake-at-the-root.md)):
 rev=$(jj log -r @ --no-graph -T commit_id)
 nix build "git+file://$(jj git root)?ref=refs/jj/keep/${rev}&rev=${rev}#server"
 ```
+
+`nix flake check`, given the same reference, runs the `ci` stage of `jj-vet.toml` with no network,
+one check per derivation, on `node_modules` installed from `bun.nix`.
