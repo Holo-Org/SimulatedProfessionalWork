@@ -49,6 +49,14 @@ jj-vet vet --stage ci -r 'main@origin..@'
 The tools come from the `ci` devShell of [`nix/flake.nix`](nix/flake.nix). direnv loads its
 `default` devShell, which adds jj-vet; outside direnv, prefix commands with `nix develop ./nix -c`.
 
+## Skills
+
+No skill is kept in this repository: they are installed globally, in `~/.claude/skills/`, from
+[`mattpocock/skills`](https://github.com/mattpocock/skills). The ones used here are `code-review`,
+`codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `grill-with-docs`, `grilling`,
+`handoff`, `improve-codebase-architecture`, `prototype`, `research`, `setup-matt-pocock-skills`,
+`tdd`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wayfinder` and `writing-for-agents`.
+
 ## Domain docs
 
 Single context: EpiTrello's `CONTEXT.md` and `docs/adr/` are in [`epitrello/`](epitrello/).
