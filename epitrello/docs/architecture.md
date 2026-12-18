@@ -51,8 +51,8 @@ snapshots, which is also how a bad migration is undone.
 
 **Biome** formats and lints the whole workspace, from one configuration.
 
-**Nix** provides the toolchain, from the flake in the repository's `nix/` folder
-([ADR 0002](adr/0002-flake-in-a-subfolder.md)). From D07 it also builds the packages and runs the
+**Nix** provides the toolchain, from the flake at the repository's root
+([ADR 0002](adr/0002-flake-at-the-root.md)). From D07 it also builds the packages and runs the
 checks, and its NixOS module deploys EpiTrello.
 
 **jj-vet** runs the checks, declared once in the repository's `jj-vet.toml`: before a push, and in

@@ -67,7 +67,7 @@ or task ticket, worked before the feature that needs it.
 | Sprint 8 has two days for the largest chapter | A third day in a holiday week when needed. What slips moves into sprint 9 ahead of members, since members need everything sprint 8 builds |
 | The deployment host is not known yet | Its details are a task of their own on the map, which blocks the deployment work, not the rest of sprint 7 |
 | D08's and D10's dates are not set | Each defence states what the next will show, whatever its date |
-| Versions drift between machines | Nix pins the toolchain and `bun.lock` pins the packages, identically on the Mac and in CI ([ADR 0002](adr/0002-flake-in-a-subfolder.md)) |
+| Versions drift between machines | Nix pins the toolchain and `bun.lock` pins the packages, identically on the Mac and in CI ([ADR 0002](adr/0002-flake-at-the-root.md)) |
 | Scope creep toward Trello's whole feature set | The extras come in a fixed order, only after the MVP; anything else is written down, not started |
 | Solo, with no one to catch a bad decision | Decisions are recorded as ADRs when they are made, and the map makes each open one visible before it is built on |
 

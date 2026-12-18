@@ -1,6 +1,6 @@
 [jj-vet]
 version = 1
-toolchain = "./nix#ci"
+toolchain = ".#ci"
 
 [filesets]
 EPITRELLO = 'root-glob:"epitrello/**"'

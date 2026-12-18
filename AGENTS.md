@@ -46,8 +46,8 @@ CI. Run the `ci` stage over a change before opening its pull request:
 jj-vet vet --stage ci -r 'main@origin..@'
 ```
 
-The tools come from the `ci` devShell of [`nix/flake.nix`](nix/flake.nix). direnv loads its
-`default` devShell, which adds jj-vet; outside direnv, prefix commands with `nix develop ./nix -c`.
+The tools come from the `ci` devShell of [`flake.nix`](flake.nix). direnv loads its `default`
+devShell, which adds jj-vet; outside direnv, prefix commands with `nix develop .#ci -c`.
 
 ## Skills
 

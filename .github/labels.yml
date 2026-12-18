@@ -13,7 +13,7 @@
 # request. Each key is a single word because it is also the middle of a branch
 # name: <kind>/<component>/<slug>.
 components:
-  Nix: The flake under nix/, its devShells, packages and flake checks
+  Nix: The flake, its devShells, packages and flake checks
   CI: Workflows, the jj-vet policy and the rulesets
   Deploy: The NixOS module and the host EpiTrello runs on
   Accounts: Signing up, signing in and sessions, on the server and in the web app
