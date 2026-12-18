@@ -15,6 +15,10 @@ _Avoid_: MyTrello, my_trello
 The reference application. EpiTrello follows its features and behaviour as closely as it can,
 so a disagreement with Trello is a decision to record, not an accident.
 
+**User guide**:
+The pages that tell a user how to use EpiTrello, feature by feature.
+_Avoid_: manual, help, documentation, docs
+
 ### Organising work
 
 **Board**:
