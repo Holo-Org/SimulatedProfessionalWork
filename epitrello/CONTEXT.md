@@ -38,8 +38,27 @@ _Avoid_: archive, close (a board)
 ### People
 
 **User**:
-A person with an EpiTrello account.
+A person with an EpiTrello account, which anyone may create for themselves.
 _Avoid_: account (that is what a user has)
+
+**Username**:
+The name a user signs in with and is found by, unique across EpiTrello. Unlike Trello, a user
+has no email address: nothing in EpiTrello sends mail.
+_Avoid_: login, handle, email
+
+**Display name**:
+The name EpiTrello shows for a user, on the cards they are assigned to and among a board's
+members. It need not be unique.
+_Avoid_: full name, nickname
+
+**Signing up**, **signing in**, **signing out**:
+Creating an account; proving to EpiTrello who you are, with your username and password; and
+ending a session.
+_Avoid_: register, log in, log out, login
+
+**Session**:
+One browser's signed-in stay, from signing in until signing out or until it expires.
+_Avoid_: login, token
 
 **Member**:
 A user with access to a board, and the only kind of user a card on that board can be assigned
