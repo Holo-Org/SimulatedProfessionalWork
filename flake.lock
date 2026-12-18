@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796238475,
-        "narHash": "sha256-2pk/I25WIWxTO/O/KLSSKmF9YeUxyqbr8VH+MCu/3Bc=",
+        "lastModified": 1797553017,
+        "narHash": "sha256-ZyqdNvOF9iYvMnA3xP1RQ91yk8RjbLIkBHiG7C3O9M0=",
         "owner": "renman-ymd",
         "repo": "jj-vet",
-        "rev": "db38990eee23352ea64ded7c9c355c804cb9e6fb",
+        "rev": "704382e13131f90e7285387f27d4815688206600",
         "type": "github"
       },
       "original": {
