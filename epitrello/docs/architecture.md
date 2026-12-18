@@ -80,6 +80,12 @@ nix-community/bun2nix#110, since no release yet reads the lockfile Bun 1.4 write
 **jj-vet** runs the checks, declared once in the repository's `jj-vet.toml`: before a push, and in
 CI.
 
+**Codecov** gates pull requests on line coverage, from the LCOV reports of both test runners, which
+the flake's `coverage` package writes and CI uploads under the flags `web` and `server`. A pull
+request merges only with at least 60% of lines covered, and at most 10 points below `main`, as
+`codecov.yml` at the repository's root sets. GitHub's own coverage rule needs a Team plan, so it
+cannot gate this repository ([research](research/coverage-rule.md)).
+
 **Hugo**, with the Hextra theme, builds the user guide from Markdown in `guide/` into a static site,
 published to GitHub Pages at <https://holo-org.github.io/SimulatedProfessionalWork/> on every push
 to `main`, from D08. The guide describes what is on `main`, in the languages the interface speaks,
